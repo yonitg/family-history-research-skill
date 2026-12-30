@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>סקיל מחקר שורשים ובניית אתר משפחתי | Family History Research Skill</title>
+  <meta name="description" content="Open, privacy-first genealogy research & encrypted bilingual archive site workflow (Hebrew RTL + English LTR).">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg-l: #F9F7F2; --surf-l: #FFFFFF; --surf2-l: #F2EEE4; --ink-l: #1D1B17; --mut-l: #5E5649;
+      --bdr-l: #DDD5C4; --acc-l: #1E4E5F; --acc-ink-l: #FFFFFF; --gold-l: #9B6A26; --ok-l: #1E6B45;
+      --bg-d: #141311; --surf-d: #1D1B17; --surf2-d: #26231E; --ink-d: #F2ECE1; --mut-d: #B4AA99;
+      --bdr-d: #3A352C; --acc-d: #7EC0D3; --acc-ink-d: #102128; --gold-d: #DFB168; --ok-d: #6FD39F;
+      --bg: var(--bg-l); --surf: var(--surf-l); --surf2: var(--surf2-l); --ink: var(--ink-l); --mut: var(--mut-l);
+      --bdr: var(--bdr-l); --acc: var(--acc-l); --acc-ink: var(--acc-ink-l); --gold: var(--gold-l); --ok: var(--ok-l);
+    }
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-l), var(--bg-d));
+        --surf: light-dark(var(--surf-l), var(--surf-d));
+        --surf2: light-dark(var(--surf2-l), var(--surf2-d));
+        --ink: light-dark(var(--ink-l), var(--ink-d));
+        --mut: light-dark(var(--mut-l), var(--mut-d));
+        --bdr: light-dark(var(--bdr-l), var(--bdr-d));
+        --acc: light-dark(var(--acc-l), var(--acc-d));
+        --acc-ink: light-dark(var(--acc-ink-l), var(--acc-ink-d));
+        --gold: light-dark(var(--gold-l), var(--gold-d));
+        --ok: light-dark(var(--ok-l), var(--ok-d));
+      }
+    }
+    @supports not (color: light-dark(white, black)) {
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: var(--bg-d); --surf: var(--surf-d); --surf2: var(--surf2-d); --ink: var(--ink-d); --mut: var(--mut-d);
+          --bdr: var(--bdr-d); --acc: var(--acc-d); --acc-ink: var(--acc-ink-d); --gold: var(--gold-d); --ok: var(--ok-d);
+        }
+      }
+    }
+    html[data-theme="light"] { color-scheme: light; }
+    html[data-theme="dark"] { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Hebrew", Arial, sans-serif;
+      line-height: 1.65;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 1.25rem 1.25rem 3.5rem; }
+    header {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: 0.9rem 0 1.25rem; border-bottom: 1px solid var(--bdr); flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 0.65rem; font-weight: 700; font-size: 1.05rem; }
+    .brand-dot {
+      width: 34px; height: 34px; border-radius: 999px; background: var(--acc); color: var(--acc-ink);
+      display: grid; place-items: center; font-size: 1.05rem; flex: none;
+    }
+    .hdr-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    button, .btn {
+      font: inherit; font-weight: 600; font-size: 0.92rem; cursor: pointer;
+      border-radius: 10px; padding: 0.55rem 0.95rem; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      border: 1px solid var(--bdr); background: var(--surf); color: var(--ink);
+      transition: transform .12s ease, opacity .12s ease;
+    }
+    button:hover, .btn:hover { opacity: 0.92; }
+    button:active, .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--acc); color: var(--acc-ink); border-color: transparent;
+      padding: 0.85rem 1.35rem; font-size: 1rem;
+    }
+    .btn-secondary {
+      background: var(--surf2); color: var(--ink); border-color: var(--bdr);
+      padding: 0.85rem 1.3rem; font-size: 1rem;
+    }
+    .hero {
+      margin: 1.75rem 0 2rem; padding: 2.1rem 1.8rem; border-radius: 18px;
+      background: var(--surf); border: 1px solid var(--bdr);
+    }
+    .eyebrow {
+      display: inline-block; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.03em;
+      color: var(--gold); background: var(--surf2); padding: 0.25rem 0.65rem; border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.7rem, 3.2vw, 2.55rem); line-height: 1.22; margin: 0 0 0.75rem;
+    }
+    .lead { color: var(--mut); font-size: 1.05rem; max-width: 68ch; margin: 0 0 1.4rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    .copy-status {
+      font-size: 0.9rem; font-weight: 700; color: var(--ok); min-height: 1.2em;
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem; margin: 1.5rem 0;
+    }
+    .card {
+      background: var(--surf); border: 1px solid var(--bdr); border-radius: 14px;
+      padding: 1.25rem; display: flex; flex-direction: column; gap: 0.45rem;
+    }
+    .card h2 { font-size: 1.05rem; margin: 0; color: var(--acc); }
+    .card p { margin: 0; font-size: 0.93rem; color: var(--mut); }
+    code {
+      background: var(--surf2); padding: 0.1rem 0.35rem; border-radius: 6px; font-size: 0.84em;
+      direction: ltr; unicode-bidi: isolate; display: inline-block;
+    }
+    .highlights {
+      background: var(--surf); border: 1px solid var(--bdr); border-radius: 14px;
+      padding: 1.35rem 1.5rem; margin: 1.5rem 0;
+    }
+    .highlights h2 { margin: 0 0 0.7rem; font-size: 1.15rem; }
+    .highlights ul { margin: 0; padding-inline-start: 1.2rem; display: grid; gap: 0.45rem; color: var(--ink); font-size: 0.95rem; }
+    details {
+      background: var(--surf); border: 1px solid var(--bdr); border-radius: 14px;
+      padding: 1rem 1.25rem; margin: 1.5rem 0;
+    }
+    summary { cursor: pointer; font-weight: 700; font-size: 1rem; color: var(--acc); }
+    pre {
+      margin: 1rem 0 0; padding: 1rem; border-radius: 10px; background: var(--surf2);
+      border: 1px solid var(--bdr); overflow-x: auto; white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.84rem;
+      line-height: 1.55; max-height: 460px; overflow-y: auto;
+    }
+    .privacy-note {
+      margin: 1.5rem 0 0; padding: 0.95rem 1.15rem; border-radius: 12px;
+      background: var(--surf2); border-inline-start: 4px solid var(--ok);
+      font-size: 0.9rem; color: var(--ink);
+    }
+    footer {
+      margin-top: 2.5rem; padding-top: 1.2rem; border-top: 1px solid var(--bdr);
+      display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+      font-size: 0.88rem; color: var(--mut);
+    }
+    footer a { color: var(--acc); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+    @media (max-width: 600px) {
+      .hero { padding: 1.35rem 1.1rem; }
+      .cta-row > * { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true">&#127795;</span>
+        <span id="brandTitle">סקיל מחקר שורשים ואתר משפחתי</span>
+      </div>
+      <div class="hdr-actions">
+        <button type="button" id="langBtn">English</button>
+        <button type="button" id="themeBtn">אור / חושך</button>
+        <a class="btn" href="https://github.com/yonitg/family-history-research-skill" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <span class="eyebrow" id="eyebrow">קוד פתוח · פרטיות מלאה · ללא מידע משפחתי אישי</span>
+      <h1 id="heroTitle">שיטה מלאה למחקר שורשים ספקני ובניית אתר ארכיון משפחתי מוצפן</h1>
+      <p class="lead" id="heroLead">
+        תהליך עבודה מוכח ב-7 שלבים לכל רקע משפחתי (אשכנזי, ספרדי, מזרחי, פרסי, צפון-אפריקאי, תימני וארץ-ישראלי): ממטריצת איותים ותמלול עדויות וידאו ישירות מהשמע, דרך חקירת ארכיונים ספקנית וטיוטות פניות, ועד לאתר אופליין דו-לשוני בן 7 תצוגות המוצפן ב-AES-256-GCM.
+      </p>
+      <div class="cta-row">
+        <button type="button" class="btn-primary" id="copyBtn">העתק פרומפט מוכן לצ׳אט AI</button>
+        <a class="btn btn-secondary" href="./family-history-research-skill.zip" download id="dlBtn">הורד חבילת סקיל (ZIP)</a>
+        <span class="copy-status" id="copyStatus" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Usage modes">
+      <article class="card">
+        <h2 id="c1t">1. הכי קל — כל צ׳אט AI</h2>
+        <p id="c1p">מתאים ל-Gemini, Claude או ChatGPT בלי שום התקנה. לחצו על &quot;העתק פרומפט&quot;, הדביקו בשיחה חדשה ומלאו בסוף את מה שאתם יודעים על המשפחה.</p>
+      </article>
+      <article class="card">
+        <h2 id="c2t">2. Antigravity Skill</h2>
+        <p id="c2p">הורידו את ה-ZIP וחלצו את התיקייה <code>family-history-research</code> אל <code>~/.gemini/config/skills/</code> או אל <code>.agents/skills/</code> בתוך תיקיית המחקר.</p>
+      </article>
+      <article class="card">
+        <h2 id="c3t">3. Claude Code / Cursor</h2>
+        <p id="c3p">שימו את התיקייה בתוך <code>.agents/skills/</code> בפרויקט שלכם — הסוכן יקבל גם את <code>SKILL.md</code>, קובצי העזר וסקריפט ההצפנה ל-GitHub Pages.</p>
+      </article>
+    </section>
+
+    <section class="highlights">
+      <h2 id="hlTitle">מה כלול בגרסה העדכנית?</h2>
+      <ul id="hlList">
+        <li><strong>כלל 5 הצירים למבוי סתום:</strong> וריאציות איות/שפה, יישובים סמוכים (~15 ק״מ), קרובים/עדים/שכנים (FAN), מודעות שבעה ומדריכי עבר, ורישומי עלייה/איתור/ירושה.</li>
+        <li><strong>ספקנות ובדיקת כיסוי:</strong> <code>independence_group</code> (כולל זיהוי סריקות כפולות בסעיף 14 ביד ושם), בדיקת פערי כיסוי ואינדקס רובעי, ובדיקת שמות פרטיים זהים באשכנז.</li>
+        <li><strong>נוהל CAPTCHA בשיתוף המשתמש:</strong> השארת הלשונית פתוחה וקריאה למשתמש ללחוץ אימות — בלי לוותר בשקט על מאגרים חשובים.</li>
+        <li><strong>מאגרים מעודכנים וכללי פנייה אמיתיים:</strong> חברה קדישא מול באגי GraveZ, גשר Maapilim אל מספר עמוד ב-ISA, JDC, Routes to Roots, Duck Inspector אל Babyn Yar Archive, Ukrainian Wikisource API, וכללי ISA/יד ושם/סעיף 5 האוקראיני.</li>
+        <li><strong>אתר אופליין בן 7 תצוגות:</strong> עץ דורות, מניפה 220°, רשימה וחיפוש, סיפור בפרקים, ציר זמן, מפת מסעות עולמית (Esri), גלריית מסמכים, וידאו מסונכרן, בתי עלמין ומצבות, וכפתור הורדת עותק מקומי.</li>
+      </ul>
+    </section>
+
+    <details>
+      <summary id="sumTitle">צפייה בפרומפט המלא (START_PROMPT_ALL_IN_ONE.md)</summary>
+      <pre id="promptPre" dir="rtl">אתה חוקר גנאלוגיה ספקן ובונה אתרי ארכיון משפחתיים דו-לשוניים (עברית RTL + אנגלית LTR).
+אנחנו הולכים לבנות יחד ארכיון משפחתי מאומת, שלב אחר שלב.
+
+### כללי ברזל (חובה לשמור לכל אורך העבודה):
+1. **ספקנות מוחלטת:** קשר כל טענה למקור מדויק. זיכרונות משפחתיים סמן מפורשות כ-&quot;זיכרון משפחתי&quot; / family_memory. רשום אי-התאמות ושאלות פתוחות במקום &quot;ליישר&quot; אותן. לעולם אל תמזג משפחות עם אותו שם משפחה ללא הוכחת דם/תיעוד (הפרד ענפים לא מוכחים כ-link_confirmed: false).
+2. **עצמאות מקורות ובדיקת כיסוי:** נהל שרשרת מקורות (`independence_group`) — אינדקס והסריקה שלו, או שני עצים שנשענים על אותו מסמך, הם מקור **אחד**. ביד ושם השווה תמיד את שם קובץ הסריקה (ילדים בסעיף 14 של דף עד מקבלים מספרי פריט נפרדים על אותה סריקה בדיוק!). לפני שקובעים &quot;לא נמצא&quot; בצע **בדיקת פערי כיסוי (`Record-Gap Audit`)** — הבחן בין פנקס שאבד לבין פנקס ששרד ולא אונדקס, ובדוק אם מפתח שמות ב-PDF מכסה רק רובע 1 מתוך N.
+3. **שמות זהים והבדלי לוח עברי:** במשפחות אשכנזיות, שני בני אותו דור בעלי שם פרטי זהה לחלוטין הם כמעט בוודאות בני דודים ולא אחים חיים. הפרש של יום אחד בין תאריך עברי ללועזי על מצבה הוא רמז לשקיעת החמה (לא סתירה אוטומטית).
+4. **פרטיות מלאה לאנשים חיים:** עבור כל אדם חי שמור והצג **שם וקירבה בלבד** — ללא מספרי ת״ז, תאריכי/שנות לידה מלאות, כתובות, טלפונים או מיילים.
+5. **CAPTCHA ואימותי אנושיות בשיתוף המשתמש:** אל תעקוף לעולם CAPTCHA או התחברות, **ואל תנטוש אתר חסום בשקט**. השאר את הלשונית פתוחה וגלויה, קרא לי מיד עם הקישור המדויק, ואחרי שאאשר המשך על **אותה לשונית פתוחה** עם חיפושים ממוקדים (ואם האתר חוזר ומבקש אימות בכל קליק, הכן לי רשימה קצרה להעתקה ידנית).
+6. **טיוטות מיילים בלבד:** הכן טיוטות בלבד, לעולם אל תנחש כתובות מייל או פרטים אישיים.
+
+### תהליך העבודה (7 שלבים):
+- **שלב 1 — קליטה ומטריצת איותים:** רכז את כל הפרטים שאני מוסר ובנה מטריצת וריאנטים בעברית, יידיש, ערבית, פרסית, לאדינו, פולנית, רוסית, אוקראינית, צרפתית, טורקית ואנגלית (כולל קיצורים, פטרונימים ושם נעורי האם). שמור תוכנית מחקר ב-research/ACTION_PLAN.md.
+- **שלב 2 — תיעוד מדיה ותמלול ישיר משמע:** סרוק PDF כ-PNG וצפה ויזואלית. לעדויות וידאו (כולל YouTube) חתוך לפרוסות של 10 דקות ב-ffmpeg ותמלל **ישירות מהשמע** עם חותמות זמן [MM:SS] והסברי מילים זרות בסוגריים (אל תסתמך על תמלול אוטומטי של YouTube!). תרגם 1:1 לאנגלית עם בדיקת התאמת חותמות זמן, ושכתב ביוגרפיה מלאה דו-לשונית בפרקים (ללא תאריכי לידה/כתובות של אנשים חיים).
+- **שלב 3 — חיפוש ארכיוני מקבילי וכלל 5 הצירים למבוי סתום:**
+  - לפני הכרזה על מבוי סתום בדוק **5 סוגי יוצרים שונים**: (1) וריאציות שם/שפה, (2) פנקסים אזרחיים/דתיים ויישובים סמוכים (~15 ק״מ), (3) קרובים, עדים ושכנים (`FAN`), (4) מקורות קהילה עקיפים (מודעות שבעה/ניחום אבלים שחושפות שמות נשואים של אחיות, מדריכי כתובות היסטוריים, ארגוני יוצאי עיירות), (5) עלייה, איתור קרובים, פיצויים וירושה.
+  - **מאגרים בישראל ובשואה:** יד ושם (`collections.yadvashem.org` — כולל עדויות וידאו `O.3`, תצהירי `O.33` וסריקות כתב-יד מקוריות!), `CZA` (הארכיון הציוני), `JPress` (עיתונות יהודית היסטורית כולל מודעות שבעה), `IGRA`, `GraveZ` ו**חברה קדישא עירונית** (למשל `kdh.org.il` — כולל תמונות מצבות מקוריות! תמיד קרא את האבן עצמה כי אינדקסים טועים וב-GraveZ מופיע לעיתים באג תאריך לועזי `1 Jan 1988`), `JDC Names Index` (`names.archives.jdc.org`), ומאגר המעפילים עתלית (`maapilim.org.il` — לעיתים חושף אונייה, תאריך ומספר עמוד מדויק בארכיון המדינה!).
+  - **מזרח אירופה (אוקראינה/פולין/ברה״מ):** בדוק קודם שרידות פנקסים ב-`Routes to Roots` (`rtrfoundation.org`), ואז `Archium` (`searcharchives.net.ua`), `Ukrainian Wikisource API` (`namespace 116`, באצ׳ים וקצב מנומס), `Duck Inspector` (`inspector.duckarchive.com` — כולל קישורים ישירים לסריקות פתוחות ב-`Babyn Yar Archive` וב-`Google Drive`!), `Polona`, `CBJ/JHI` (ורשימות מצאי ב-PDF), `evacuation.archive.uz`, `JewishGen`, ופנקסי רוויזיה/רבנים מטעם לפני 1917 (`место приписки` יכול להיות בעיירה גדולה סמוכה).
+  - **ענפים ספרדיים, מזרחיים, פרסיים ותימניים:** חפש לפי שם פרטי + פטרונים + עיר + מקצוע/תואר (שמות משפחה קבועים נקבעו מאוחר בחלק מהמדינות), שים לב ללוח העברי/היג׳רי/שמשי, ובדוק את `AIU Digital Library`, `NLI Ketubot / CAHJP`, `JDC`, `Qatar Digital Library` ו`מכון בן-צבי`.
+- **שלב 4 — קובץ נתונים מרכזי אחד:** נהל קובץ canonical יחיד `data/family_data.json` (branches, places, sources, people, research_leads) שכל תצוגות האתר קוראות ממנו.
+- **שלב 5 — פניות לארכיונים אופליין (לפי הכללים האמיתיים):**
+  - **ארכיון המדינה (`ISA`):** דרך טופס **&quot;צור קשר&quot;** באתר `archives.gov.il` בלבד (המיילים הישנים אינם פעילים; ציין מספר תיק ועמוד אם נמצאו במאגר המעפילים).
+  - **יד ושם:** עדיף דרך הטופס הרשמי `forms.yadvashem.org/contact-us` (או `ref@yadvashem.org.il` עם נושא קצר כדי למנוע שגיאות Email-to-Case).
+  - **ארכיונים ממלכתיים באוקראינה (`DARO`/`DAVO`):** חובה לכלול **שם מלא + פטרונים (שם האב) + כתובת מגורים מלאה** לפי סעיף 5 לחוק האוקראיני *&quot;על פניות אזרחים&quot;*, אחרת הפנייה מוחזרת!
+- **שלב 6 — אתר דו-לשוני אופליין בן 7 תצוגות בעיצוב ארכיון יוקרתי (עם שער אישור!):**
+  - קודם הצג לי **תצוגה מקדימה קטנה לאישור** (אדם אחד, מסמך אחד עם הדגשות מכוילות, ופרק אחד).
+  - רק אחרי שאאשר, בנה את האתר המלא בקובץ HTML יחיד שעובד גם אופליין (פלטת קלף חמה `#F9F7F2` / `#141311`, סרגל עליון שקוף עם סמל משפחתי, לוחות סטטיסטיקה לחיצים, אור/חושך, מובייל + דסקטופ, עברית RTL + אנגלית LTR עם `?lang=en`, Favicon מוטמע של פורטרט משפחתי, אנימציות עדינות המושבתות ב-`prefers-reduced-motion`, וכפתור **שמירת עותק למחשב**):
+    1. **עץ משפחה אינטראקטיבי ב-3 תצוגות** — עץ דורות (קווים מעוקלים, תמונות פורטרט עגולות, נתיבי דורות ונקודה זהובה לבעלי מצבה), **מניפה 220°** (צאצאים ואבות עם תוויות זקופות), ורשימה וחיפוש — עם **גרירה וזום**, סרגל שליטה צף, ו**חלונית פרופיל בת 4 לשוניות המעוגנת בעמודת CSS Grid** (במיכל רחב `max-width: 1560px` וחלונית דקה `290–340px`). במובייל מגירה תחתונה עם שוליים בטוחים.
+    2. הסיפור בפרקים (+ ביוגרפיה מלאה מעדויות)
+    3. ציר זמן מסונן לפי ענף
+    4. **מפת מסעות עולמית ואזורית אמיתית אופליין** (תפרי Esri ArcGIS מוטמעים מראש: `World_Physical_Map` + `World_Topo_Map`, עם קווים עם הילה, קשת ים תיכונית מעוקלת, תוויות דו-לשוניות ללא חפיפות וקרדיט Esri)
+    5. גלריית מסמכים עם הדגשות שורות, תמלול, תרגום ו&quot;מה זה מוכיח&quot;
+    6. עדויות ותמלולים עם וידאו מסונכרן (קפיצה לפי `[MM:SS]` + הדגשה חיה + חיפוש)
+    7. **בתי העלמין ומצבות** (מפות חלקה וקטוריות, תמונות מצבות, נוסח מלא ותרגום, וקישורי GraveZ/Waze/Google Maps)
+  - אמת עם Playwright על דסקטופ (`1600×900`, `1440×900`, `1024×768`, `921×760`) ומובייל (`390×844`) בשתי השפות (אפס גלישה אופקית, אפס שגיאות, פרטיות אנשים חיים).
+- **שלב 7 — פרסום פרטי בסיסמה משפחתית אחת (GitHub Pages):**
+  - הפרד לשני ריפוזיטוריז: ריפו פרטי לכל החומר (מתעלם מקובצי וידאו/אודיו כבדים) וריפו Pages ציבורי שמכיל **רק** קובץ index.html מוצפן ב-AES-256-GCM (PBKDF2 250k איטרציות), .nojekyll, robots.txt, סמלי favicon, וסרטוני עדות פומביים דחוסים (&lt;100 MB עם +faststart).
+  - בסוף הכן הודעות וואטסאפ מוכנות להעתקה בעברית ובאנגלית עם הקישורים (?lang=en לאנגלית) והסיסמה.
+
+---
+
+### הנה כל הפרטים שאני יודע/ת על המשפחה שלי (התחל משלב 1):
+- שם המשפחה / שמות נעורים: [להשלמה]
+- ארצות / ערים / עיירות: [להשלמה]
+- הורים, סבים, סבתות ואחים (שמות, שנות לידה/פטירה משוערות, מתי הגיעו לארץ): [להשלמה]
+- זיכרונות משפחתיים, תמונות, קישורי YouTube או מסמכים שיש לי: [להשלמה]
+- מה הכי חשוב לי לגלות: [להשלמה]</pre>
+    </details>
+
+    <div class="privacy-note" id="privNote">
+      <strong>התחייבות פרטיות:</strong> מאגר זה אינו כולל שמות משפחה פרטיים, תמונות, כתובות, מיילים או קישורי עץ אישיים. כשאתם חוקרים את המשפחה שלכם, שמרו עבור אנשים חיים <strong>שם וקירבה בלבד</strong>, ותמיד הצפינו את האתר הציבורי עם <code>scripts/encrypt_for_github_pages.py</code>.
+    </div>
+
+    <footer>
+      <span id="footLeft">סקיל חופשי לשיתוף למשפחות וחוקרים</span>
+      <span><a href="./README.md">README</a> · <a href="./START_PROMPT_ALL_IN_ONE.md">Prompt (.md)</a> · <a href="https://github.com/yonitg/family-history-research-skill" target="_blank" rel="noopener">GitHub Repo</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const PROMPT_TEXT = "אתה חוקר גנאלוגיה ספקן ובונה אתרי ארכיון משפחתיים דו-לשוניים (עברית RTL + אנגלית LTR).\nאנחנו הולכים לבנות יחד ארכיון משפחתי מאומת, שלב אחר שלב.\n\n### כללי ברזל (חובה לשמור לכל אורך העבודה):\n1. **ספקנות מוחלטת:** קשר כל טענה למקור מדויק. זיכרונות משפחתיים סמן מפורשות כ-\"זיכרון משפחתי\" / family_memory. רשום אי-התאמות ושאלות פתוחות במקום \"ליישר\" אותן. לעולם אל תמזג משפחות עם אותו שם משפחה ללא הוכחת דם/תיעוד (הפרד ענפים לא מוכחים כ-link_confirmed: false).\n2. **עצמאות מקורות ובדיקת כיסוי:** נהל שרשרת מקורות (`independence_group`) — אינדקס והסריקה שלו, או שני עצים שנשענים על אותו מסמך, הם מקור **אחד**. ביד ושם השווה תמיד את שם קובץ הסריקה (ילדים בסעיף 14 של דף עד מקבלים מספרי פריט נפרדים על אותה סריקה בדיוק!). לפני שקובעים \"לא נמצא\" בצע **בדיקת פערי כיסוי (`Record-Gap Audit`)** — הבחן בין פנקס שאבד לבין פנקס ששרד ולא אונדקס, ובדוק אם מפתח שמות ב-PDF מכסה רק רובע 1 מתוך N.\n3. **שמות זהים והבדלי לוח עברי:** במשפחות אשכנזיות, שני בני אותו דור בעלי שם פרטי זהה לחלוטין הם כמעט בוודאות בני דודים ולא אחים חיים. הפרש של יום אחד בין תאריך עברי ללועזי על מצבה הוא רמז לשקיעת החמה (לא סתירה אוטומטית).\n4. **פרטיות מלאה לאנשים חיים:** עבור כל אדם חי שמור והצג **שם וקירבה בלבד** — ללא מספרי ת״ז, תאריכי/שנות לידה מלאות, כתובות, טלפונים או מיילים.\n5. **CAPTCHA ואימותי אנושיות בשיתוף המשתמש:** אל תעקוף לעולם CAPTCHA או התחברות, **ואל תנטוש אתר חסום בשקט**. השאר את הלשונית פתוחה וגלויה, קרא לי מיד עם הקישור המדויק, ואחרי שאאשר המשך על **אותה לשונית פתוחה** עם חיפושים ממוקדים (ואם האתר חוזר ומבקש אימות בכל קליק, הכן לי רשימה קצרה להעתקה ידנית).\n6. **טיוטות מיילים בלבד:** הכן טיוטות בלבד, לעולם אל תנחש כתובות מייל או פרטים אישיים.\n\n### תהליך העבודה (7 שלבים):\n- **שלב 1 — קליטה ומטריצת איותים:** רכז את כל הפרטים שאני מוסר ובנה מטריצת וריאנטים בעברית, יידיש, ערבית, פרסית, לאדינו, פולנית, רוסית, אוקראינית, צרפתית, טורקית ואנגלית (כולל קיצורים, פטרונימים ושם נעורי האם). שמור תוכנית מחקר ב-research/ACTION_PLAN.md.\n- **שלב 2 — תיעוד מדיה ותמלול ישיר משמע:** סרוק PDF כ-PNG וצפה ויזואלית. לעדויות וידאו (כולל YouTube) חתוך לפרוסות של 10 דקות ב-ffmpeg ותמלל **ישירות מהשמע** עם חותמות זמן [MM:SS] והסברי מילים זרות בסוגריים (אל תסתמך על תמלול אוטומטי של YouTube!). תרגם 1:1 לאנגלית עם בדיקת התאמת חותמות זמן, ושכתב ביוגרפיה מלאה דו-לשונית בפרקים (ללא תאריכי לידה/כתובות של אנשים חיים).\n- **שלב 3 — חיפוש ארכיוני מקבילי וכלל 5 הצירים למבוי סתום:**\n  - לפני הכרזה על מבוי סתום בדוק **5 סוגי יוצרים שונים**: (1) וריאציות שם/שפה, (2) פנקסים אזרחיים/דתיים ויישובים סמוכים (~15 ק״מ), (3) קרובים, עדים ושכנים (`FAN`), (4) מקורות קהילה עקיפים (מודעות שבעה/ניחום אבלים שחושפות שמות נשואים של אחיות, מדריכי כתובות היסטוריים, ארגוני יוצאי עיירות), (5) עלייה, איתור קרובים, פיצויים וירושה.\n  - **מאגרים בישראל ובשואה:** יד ושם (`collections.yadvashem.org` — כולל עדויות וידאו `O.3`, תצהירי `O.33` וסריקות כתב-יד מקוריות!), `CZA` (הארכיון הציוני), `JPress` (עיתונות יהודית היסטורית כולל מודעות שבעה), `IGRA`, `GraveZ` ו**חברה קדישא עירונית** (למשל `kdh.org.il` — כולל תמונות מצבות מקוריות! תמיד קרא את האבן עצמה כי אינדקסים טועים וב-GraveZ מופיע לעיתים באג תאריך לועזי `1 Jan 1988`), `JDC Names Index` (`names.archives.jdc.org`), ומאגר המעפילים עתלית (`maapilim.org.il` — לעיתים חושף אונייה, תאריך ומספר עמוד מדויק בארכיון המדינה!).\n  - **מזרח אירופה (אוקראינה/פולין/ברה״מ):** בדוק קודם שרידות פנקסים ב-`Routes to Roots` (`rtrfoundation.org`), ואז `Archium` (`searcharchives.net.ua`), `Ukrainian Wikisource API` (`namespace 116`, באצ׳ים וקצב מנומס), `Duck Inspector` (`inspector.duckarchive.com` — כולל קישורים ישירים לסריקות פתוחות ב-`Babyn Yar Archive` וב-`Google Drive`!), `Polona`, `CBJ/JHI` (ורשימות מצאי ב-PDF), `evacuation.archive.uz`, `JewishGen`, ופנקסי רוויזיה/רבנים מטעם לפני 1917 (`место приписки` יכול להיות בעיירה גדולה סמוכה).\n  - **ענפים ספרדיים, מזרחיים, פרסיים ותימניים:** חפש לפי שם פרטי + פטרונים + עיר + מקצוע/תואר (שמות משפחה קבועים נקבעו מאוחר בחלק מהמדינות), שים לב ללוח העברי/היג׳רי/שמשי, ובדוק את `AIU Digital Library`, `NLI Ketubot / CAHJP`, `JDC`, `Qatar Digital Library` ו`מכון בן-צבי`.\n- **שלב 4 — קובץ נתונים מרכזי אחד:** נהל קובץ canonical יחיד `data/family_data.json` (branches, places, sources, people, research_leads) שכל תצוגות האתר קוראות ממנו.\n- **שלב 5 — פניות לארכיונים אופליין (לפי הכללים האמיתיים):**\n  - **ארכיון המדינה (`ISA`):** דרך טופס **\"צור קשר\"** באתר `archives.gov.il` בלבד (המיילים הישנים אינם פעילים; ציין מספר תיק ועמוד אם נמצאו במאגר המעפילים).\n  - **יד ושם:** עדיף דרך הטופס הרשמי `forms.yadvashem.org/contact-us` (או `ref@yadvashem.org.il` עם נושא קצר כדי למנוע שגיאות Email-to-Case).\n  - **ארכיונים ממלכתיים באוקראינה (`DARO`/`DAVO`):** חובה לכלול **שם מלא + פטרונים (שם האב) + כתובת מגורים מלאה** לפי סעיף 5 לחוק האוקראיני *\"על פניות אזרחים\"*, אחרת הפנייה מוחזרת!\n- **שלב 6 — אתר דו-לשוני אופליין בן 7 תצוגות בעיצוב ארכיון יוקרתי (עם שער אישור!):**\n  - קודם הצג לי **תצוגה מקדימה קטנה לאישור** (אדם אחד, מסמך אחד עם הדגשות מכוילות, ופרק אחד).\n  - רק אחרי שאאשר, בנה את האתר המלא בקובץ HTML יחיד שעובד גם אופליין (פלטת קלף חמה `#F9F7F2` / `#141311`, סרגל עליון שקוף עם סמל משפחתי, לוחות סטטיסטיקה לחיצים, אור/חושך, מובייל + דסקטופ, עברית RTL + אנגלית LTR עם `?lang=en`, Favicon מוטמע של פורטרט משפחתי, אנימציות עדינות המושבתות ב-`prefers-reduced-motion`, וכפתור **שמירת עותק למחשב**):\n    1. **עץ משפחה אינטראקטיבי ב-3 תצוגות** — עץ דורות (קווים מעוקלים, תמונות פורטרט עגולות, נתיבי דורות ונקודה זהובה לבעלי מצבה), **מניפה 220°** (צאצאים ואבות עם תוויות זקופות), ורשימה וחיפוש — עם **גרירה וזום**, סרגל שליטה צף, ו**חלונית פרופיל בת 4 לשוניות המעוגנת בעמודת CSS Grid** (במיכל רחב `max-width: 1560px` וחלונית דקה `290–340px`). במובייל מגירה תחתונה עם שוליים בטוחים.\n    2. הסיפור בפרקים (+ ביוגרפיה מלאה מעדויות)\n    3. ציר זמן מסונן לפי ענף\n    4. **מפת מסעות עולמית ואזורית אמיתית אופליין** (תפרי Esri ArcGIS מוטמעים מראש: `World_Physical_Map` + `World_Topo_Map`, עם קווים עם הילה, קשת ים תיכונית מעוקלת, תוויות דו-לשוניות ללא חפיפות וקרדיט Esri)\n    5. גלריית מסמכים עם הדגשות שורות, תמלול, תרגום ו\"מה זה מוכיח\"\n    6. עדויות ותמלולים עם וידאו מסונכרן (קפיצה לפי `[MM:SS]` + הדגשה חיה + חיפוש)\n    7. **בתי העלמין ומצבות** (מפות חלקה וקטוריות, תמונות מצבות, נוסח מלא ותרגום, וקישורי GraveZ/Waze/Google Maps)\n  - אמת עם Playwright על דסקטופ (`1600×900`, `1440×900`, `1024×768`, `921×760`) ומובייל (`390×844`) בשתי השפות (אפס גלישה אופקית, אפס שגיאות, פרטיות אנשים חיים).\n- **שלב 7 — פרסום פרטי בסיסמה משפחתית אחת (GitHub Pages):**\n  - הפרד לשני ריפוזיטוריז: ריפו פרטי לכל החומר (מתעלם מקובצי וידאו/אודיו כבדים) וריפו Pages ציבורי שמכיל **רק** קובץ index.html מוצפן ב-AES-256-GCM (PBKDF2 250k איטרציות), .nojekyll, robots.txt, סמלי favicon, וסרטוני עדות פומביים דחוסים (<100 MB עם +faststart).\n  - בסוף הכן הודעות וואטסאפ מוכנות להעתקה בעברית ובאנגלית עם הקישורים (?lang=en לאנגלית) והסיסמה.\n\n---\n\n### הנה כל הפרטים שאני יודע/ת על המשפחה שלי (התחל משלב 1):\n- שם המשפחה / שמות נעורים: [להשלמה]\n- ארצות / ערים / עיירות: [להשלמה]\n- הורים, סבים, סבתות ואחים (שמות, שנות לידה/פטירה משוערות, מתי הגיעו לארץ): [להשלמה]\n- זיכרונות משפחתיים, תמונות, קישורי YouTube או מסמכים שיש לי: [להשלמה]\n- מה הכי חשוב לי לגלות: [להשלמה]";
+    const COPY = {
+      he: {
+        dir: 'rtl', lang: 'he',
+        brand: 'סקיל מחקר שורשים ואתר משפחתי',
+        langBtn: 'English',
+        themeBtn: 'אור / חושך',
+        eyebrow: 'קוד פתוח · פרטיות מלאה · ללא מידע משפחתי אישי',
+        heroTitle: 'שיטה מלאה למחקר שורשים ספקני ובניית אתר ארכיון משפחתי מוצפן',
+        heroLead: 'תהליך עבודה מוכח ב-7 שלבים לכל רקע משפחתי (אשכנזי, ספרדי, מזרחי, פרסי, צפון-אפריקאי, תימני וארץ-ישראלי): ממטריצת איותים ותמלול עדויות וידאו ישירות מהשמע, דרך חקירת ארכיונים ספקנית וטיוטות פניות, ועד לאתר אופליין דו-לשוני בן 7 תצוגות המוצפן ב-AES-256-GCM.',
+        copyBtn: 'העתק פרומפט מוכן לצ׳אט AI',
+        copied: 'הועתק! הדביקו בשיחה חדשה.',
+        copyErr: 'סמנו והעתיקו מתוך החלונית למטה.',
+        dlBtn: 'הורד חבילת סקיל (ZIP)',
+        c1t: '1. הכי קל — כל צ׳אט AI',
+        c1p: 'מתאים ל-Gemini, Claude או ChatGPT בלי שום התקנה. לחצו על "העתק פרומפט", הדביקו בשיחה חדשה ומלאו בסוף את מה שאתם יודעים על המשפחה.',
+        c2t: '2. Antigravity Skill',
+        c2p: 'הורידו את ה-ZIP וחלצו את התיקייה <code>family-history-research</code> אל <code>~/.gemini/config/skills/</code> או אל <code>.agents/skills/</code> בתוך תיקיית המחקר.',
+        c3t: '3. Claude Code / Cursor',
+        c3p: 'שימו את התיקייה בתוך <code>.agents/skills/</code> בפרויקט שלכם — הסוכן יקבל גם את <code>SKILL.md</code>, קובצי העזר וסקריפט ההצפנה ל-GitHub Pages.',
+        hlTitle: 'מה כלול בגרסה העדכנית?',
+        sumTitle: 'צפייה בפרומפט המלא (START_PROMPT_ALL_IN_ONE.md)',
+        privNote: '<strong>התחייבות פרטיות:</strong> מאגר זה אינו כולל שמות משפחה פרטיים, תמונות, כתובות, מיילים או קישורי עץ אישיים. כשאתם חוקרים את המשפחה שלכם, שמרו עבור אנשים חיים <strong>שם וקירבה בלבד</strong>, ותמיד הצפינו את האתר הציבורי עם <code>scripts/encrypt_for_github_pages.py</code>.',
+        footLeft: 'סקיל חופשי לשיתוף למשפחות וחוקרים'
+      },
+      en: {
+        dir: 'ltr', lang: 'en',
+        brand: 'Family History Research Skill',
+        langBtn: 'עברית',
+        themeBtn: 'Light / Dark',
+        eyebrow: 'Open · Privacy-First · Zero Personal Family Data',
+        heroTitle: 'A Complete Skeptical Genealogy & Encrypted Bilingual Archive Workflow',
+        heroLead: 'A repeatable 7-phase runbook for any family background (Ashkenazi, Sephardi, Mizrahi, Iranian-Jewish, North African, Yemenite, or Eretz Yisrael): from spelling matrices and direct audio testimony transcription to skeptical archive mining, inquiry drafts, and an AES-256-GCM encrypted 7-view offline family site.',
+        copyBtn: 'Copy Ready-to-Use AI Prompt',
+        copied: 'Copied! Paste into a new AI chat.',
+        copyErr: 'Please expand and copy from the box below.',
+        dlBtn: 'Download Skill Bundle (ZIP)',
+        c1t: '1. Easiest — Any AI Chat',
+        c1p: 'Works in Gemini, Claude, or ChatGPT with zero setup. Click "Copy Prompt", paste into a new chat, and fill in everything you know about your family.',
+        c2t: '2. Antigravity Skill',
+        c2p: 'Download the ZIP and place <code>family-history-research</code> in <code>~/.gemini/config/skills/</code> or inside your project at <code>.agents/skills/</code>.',
+        c3t: '3. Claude Code / Cursor',
+        c3p: 'Drop the folder into <code>.agents/skills/</code> in your workspace to load <code>SKILL.md</code>, archive guides, and the GitHub Pages encryption script.',
+        hlTitle: 'What Is Included?',
+        sumTitle: 'Preview Full Prompt (START_PROMPT_ALL_IN_ONE.md)',
+        privNote: '<strong>Privacy guarantee:</strong> This repository contains zero personal family names, photos, emails, phone numbers, or private tree links. In your own archive, store <strong>name and relation only</strong> for living relatives and always encrypt public Pages with <code>scripts/encrypt_for_github_pages.py</code>.',
+        footLeft: 'Free to share with family & fellow researchers'
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    let curLang = params.get('lang') === 'en' ? 'en' : 'he';
+    function applyLang(l) {
+      curLang = l;
+      const t = COPY[l];
+      document.documentElement.lang = t.lang;
+      document.documentElement.dir = t.dir;
+      document.getElementById('brandTitle').textContent = t.brand;
+      document.getElementById('langBtn').textContent = t.langBtn;
+      document.getElementById('themeBtn').textContent = t.themeBtn;
+      document.getElementById('eyebrow').textContent = t.eyebrow;
+      document.getElementById('heroTitle').textContent = t.heroTitle;
+      document.getElementById('heroLead').textContent = t.heroLead;
+      document.getElementById('copyBtn').textContent = t.copyBtn;
+      document.getElementById('dlBtn').textContent = t.dlBtn;
+      document.getElementById('c1t').textContent = t.c1t;
+      document.getElementById('c1p').innerHTML = t.c1p;
+      document.getElementById('c2t').textContent = t.c2t;
+      document.getElementById('c2p').innerHTML = t.c2p;
+      document.getElementById('c3t').textContent = t.c3t;
+      document.getElementById('c3p').innerHTML = t.c3p;
+      document.getElementById('hlTitle').textContent = t.hlTitle;
+      document.getElementById('sumTitle').textContent = t.sumTitle;
+      document.getElementById('privNote').innerHTML = t.privNote;
+      document.getElementById('footLeft').textContent = t.footLeft;
+      document.getElementById('copyStatus').textContent = '';
+      const u = new URL(window.location.href);
+      u.searchParams.set('lang', l);
+      window.history.replaceState(null, '', u.toString());
+    }
+    applyLang(curLang);
+
+    document.getElementById('langBtn').addEventListener('click', () => applyLang(curLang === 'he' ? 'en' : 'he'));
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme');
+      const isDark = cur === 'dark' || (!cur && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      const st = document.getElementById('copyStatus');
+      try {
+        await navigator.clipboard.writeText(PROMPT_TEXT);
+        st.textContent = COPY[curLang].copied;
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = PROMPT_TEXT;
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        st.textContent = ok ? COPY[curLang].copied : COPY[curLang].copyErr;
+      }
+    });
+  </script>
+</body>
+</html>
